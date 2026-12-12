@@ -1,0 +1,57 @@
+study
+
+assume "Each recorded bird counts once within its species and study year."
+assume "The score interval assumes independent observations with a common probability within each cohort."
+assume "Only birds with recorded body mass enter the denominator."
+
+source palmer
+  url "https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv"
+  file "penguins.csv" sha256 "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93"
+
+claim gentoo-2007
+  from palmer where species = "Gentoo" and year = "2007"
+  share(body_mass_g >= 4000) > 50% minimum 15
+
+claim gentoo-2008
+  from palmer where species = "Gentoo" and year = "2008"
+  share(body_mass_g >= 4000) > 50% minimum 15
+
+claim gentoo-2009
+  from palmer where species = "Gentoo" and year = "2009"
+  share(body_mass_g >= 4000) > 50% minimum 15
+
+claim gentoo-every-year
+  all(gentoo-2007, gentoo-2008, gentoo-2009)
+
+claim adelie-2007
+  from palmer where species = "Adelie" and year = "2007"
+  share(body_mass_g >= 4000) > 50% minimum 15
+
+claim adelie-2008
+  from palmer where species = "Adelie" and year = "2008"
+  share(body_mass_g >= 4000) > 50% minimum 15
+
+claim adelie-2009
+  from palmer where species = "Adelie" and year = "2009"
+  share(body_mass_g >= 4000) > 50% minimum 15
+
+claim adelie-every-year
+  all(adelie-2007, adelie-2008, adelie-2009)
+
+claim chinstrap-2007
+  from palmer where species = "Chinstrap" and year = "2007"
+  share(body_mass_g >= 4000) > 50% minimum 15
+
+claim chinstrap-2008
+  from palmer where species = "Chinstrap" and year = "2008"
+  share(body_mass_g >= 4000) > 50% minimum 15
+
+claim chinstrap-2009
+  from palmer where species = "Chinstrap" and year = "2009"
+  share(body_mass_g >= 4000) > 50% minimum 15
+
+claim chinstrap-every-year
+  all(chinstrap-2007, chinstrap-2008, chinstrap-2009)
+
+claim all-species-every-year
+  all(gentoo-every-year, adelie-every-year, chinstrap-every-year)

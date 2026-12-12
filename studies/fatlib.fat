@@ -1,0 +1,194 @@
+fatlib "0.3.0"
+
+source cancer using cancer
+  url "https://osf.io/squy7/"
+  file "effects.csv" sha256 "c5d61249045f47cc35faac833d2e23629894c4b2c917d813a6f06610c2af25aa"
+  assume "The unit of validation is the original paper. All its effects are held out together."
+  assume "A successful replication here requires a two-sided p-value below 0.05 and agreement in direction. Other definitions are possible."
+  assume "The 19 eligible papers are a selected historical sample. The benchmark is retrospective."
+
+source longevity using longevity
+  url "https://phenome.jax.org/projects/ITP1"
+  file "c2009.csv" sha256 "7e56b32849783c0f0225ded8e4c108b6d61cf5c3441ae1dda24883e60b764ba2"
+  file "c2013.csv" sha256 "f8b7a9945b3ca1745d7404bfb289d76cdfd7cec2722c4f537cf8959ca7a1b49c"
+  assume "Right censoring is non-informative within each arm and site. Arms use contemporaneous controls."
+  assume "Survival support requires a favorable log-rank direction and nominal two-sided p < 0.05. Comparisons overlap and are exploratory."
+  assume "Mouse study cohorts differed in starting age. Agreement across years is evidence of consistency in these cohorts."
+
+claim rp-smaller "More than 90% of the 97 eligible replication effects were smaller than their originals."
+  from cancer
+  share counts.smaller / counts.positive > 90%
+
+claim rp-majority "A majority of the 97 eligible effects replicated by significance and direction."
+  from cancer
+  share counts.significant_same_direction / counts.positive > 50%
+
+claim rp-score "The two-feature predictor has lower held-out Brier loss than the training-rate baseline."
+  from cancer
+  benchmark.baseline_brier > benchmark.model_brier
+
+claim rp-vs-p "The two-feature predictor has lower held-out loss than the p-only predictor."
+  from cancer
+  benchmark.p_only_brier > benchmark.model_brier
+
+claim rp-unadjusted-vs-p "The two-feature advantage over p-only persists under unadjusted standard errors for internal repeats."
+  from cancer
+  unadjusted_se_sensitivity.p_only_brier > unadjusted_se_sensitivity.model_brier
+
+claim rp-gain "The two-feature predictor improves on baseline, using the approximate paper jackknife interval."
+  from cancer
+  interval benchmark.jackknife_95 above 0
+
+claim rp-consistent "The two-feature predictor beats p-only under both aggregation rules."
+  all(rp-vs-p, rp-unadjusted-vs-p)
+
+claim itp-aca-2009-m "Male mice, C2009 — survival favors acarbose in the site-stratified comparison."
+  from longevity
+  survival comparisons.itp-aca-2009-m
+
+claim itp-aca-2009-m-tjl "Male mice, C2009 — survival favors acarbose at TJL."
+  from longevity
+  survival comparisons.itp-aca-2009-m-tjl
+
+claim itp-aca-2009-m-um "Male mice, C2009 — survival favors acarbose at UM."
+  from longevity
+  survival comparisons.itp-aca-2009-m-um
+
+claim itp-aca-2009-m-ut "Male mice, C2009 — survival favors acarbose at UT."
+  from longevity
+  survival comparisons.itp-aca-2009-m-ut
+
+claim itp-aca-2009-m-all-sites "Male mice, C2009 — all three individual site tests support longer survival."
+  all(itp-aca-2009-m-tjl, itp-aca-2009-m-um, itp-aca-2009-m-ut)
+
+claim itp-aca-2009-m-omit-tjl "Male mice, C2009 — survival still favors acarbose after excluding TJL."
+  from longevity
+  survival comparisons.itp-aca-2009-m.leave_one_site_out.tjl
+
+claim itp-aca-2009-m-omit-um "Male mice, C2009 — survival still favors acarbose after excluding UM."
+  from longevity
+  survival comparisons.itp-aca-2009-m.leave_one_site_out.um
+
+claim itp-aca-2009-m-omit-ut "Male mice, C2009 — survival still favors acarbose after excluding UT."
+  from longevity
+  survival comparisons.itp-aca-2009-m.leave_one_site_out.ut
+
+claim itp-aca-2009-m-robust "Male mice, C2009 — the pooled finding survives every single-site exclusion."
+  all(itp-aca-2009-m, itp-aca-2009-m-omit-tjl, itp-aca-2009-m-omit-um, itp-aca-2009-m-omit-ut)
+
+claim itp-aca-2013-m "Male mice, C2013 — survival favors acarbose in the site-stratified comparison."
+  from longevity
+  survival comparisons.itp-aca-2013-m
+
+claim itp-aca-2013-m-tjl "Male mice, C2013 — survival favors acarbose at TJL."
+  from longevity
+  survival comparisons.itp-aca-2013-m-tjl
+
+claim itp-aca-2013-m-um "Male mice, C2013 — survival favors acarbose at UM."
+  from longevity
+  survival comparisons.itp-aca-2013-m-um
+
+claim itp-aca-2013-m-ut "Male mice, C2013 — survival favors acarbose at UT."
+  from longevity
+  survival comparisons.itp-aca-2013-m-ut
+
+claim itp-aca-2013-m-all-sites "Male mice, C2013 — all three individual site tests support longer survival."
+  all(itp-aca-2013-m-tjl, itp-aca-2013-m-um, itp-aca-2013-m-ut)
+
+claim itp-aca-2013-m-omit-tjl "Male mice, C2013 — survival still favors acarbose after excluding TJL."
+  from longevity
+  survival comparisons.itp-aca-2013-m.leave_one_site_out.tjl
+
+claim itp-aca-2013-m-omit-um "Male mice, C2013 — survival still favors acarbose after excluding UM."
+  from longevity
+  survival comparisons.itp-aca-2013-m.leave_one_site_out.um
+
+claim itp-aca-2013-m-omit-ut "Male mice, C2013 — survival still favors acarbose after excluding UT."
+  from longevity
+  survival comparisons.itp-aca-2013-m.leave_one_site_out.ut
+
+claim itp-aca-2013-m-robust "Male mice, C2013 — the pooled finding survives every single-site exclusion."
+  all(itp-aca-2013-m, itp-aca-2013-m-omit-tjl, itp-aca-2013-m-omit-um, itp-aca-2013-m-omit-ut)
+
+claim itp-m-both "Male mice — the two pooled cohort tests both support longer survival."
+  all(itp-aca-2009-m, itp-aca-2013-m)
+
+claim itp-m-robust "Male mice — support survives every single-site exclusion in both cohorts."
+  all(itp-aca-2009-m-robust, itp-aca-2013-m-robust)
+
+claim itp-aca-2009-f "Female mice, C2009 — survival favors acarbose in the site-stratified comparison."
+  from longevity
+  survival comparisons.itp-aca-2009-f
+
+claim itp-aca-2009-f-tjl "Female mice, C2009 — survival favors acarbose at TJL."
+  from longevity
+  survival comparisons.itp-aca-2009-f-tjl
+
+claim itp-aca-2009-f-um "Female mice, C2009 — survival favors acarbose at UM."
+  from longevity
+  survival comparisons.itp-aca-2009-f-um
+
+claim itp-aca-2009-f-ut "Female mice, C2009 — survival favors acarbose at UT."
+  from longevity
+  survival comparisons.itp-aca-2009-f-ut
+
+claim itp-aca-2009-f-all-sites "Female mice, C2009 — all three individual site tests support longer survival."
+  all(itp-aca-2009-f-tjl, itp-aca-2009-f-um, itp-aca-2009-f-ut)
+
+claim itp-aca-2009-f-omit-tjl "Female mice, C2009 — survival still favors acarbose after excluding TJL."
+  from longevity
+  survival comparisons.itp-aca-2009-f.leave_one_site_out.tjl
+
+claim itp-aca-2009-f-omit-um "Female mice, C2009 — survival still favors acarbose after excluding UM."
+  from longevity
+  survival comparisons.itp-aca-2009-f.leave_one_site_out.um
+
+claim itp-aca-2009-f-omit-ut "Female mice, C2009 — survival still favors acarbose after excluding UT."
+  from longevity
+  survival comparisons.itp-aca-2009-f.leave_one_site_out.ut
+
+claim itp-aca-2009-f-robust "Female mice, C2009 — the pooled finding survives every single-site exclusion."
+  all(itp-aca-2009-f, itp-aca-2009-f-omit-tjl, itp-aca-2009-f-omit-um, itp-aca-2009-f-omit-ut)
+
+claim itp-aca-2013-f "Female mice, C2013 — survival favors acarbose in the site-stratified comparison."
+  from longevity
+  survival comparisons.itp-aca-2013-f
+
+claim itp-aca-2013-f-tjl "Female mice, C2013 — survival favors acarbose at TJL."
+  from longevity
+  survival comparisons.itp-aca-2013-f-tjl
+
+claim itp-aca-2013-f-um "Female mice, C2013 — survival favors acarbose at UM."
+  from longevity
+  survival comparisons.itp-aca-2013-f-um
+
+claim itp-aca-2013-f-ut "Female mice, C2013 — survival favors acarbose at UT."
+  from longevity
+  survival comparisons.itp-aca-2013-f-ut
+
+claim itp-aca-2013-f-all-sites "Female mice, C2013 — all three individual site tests support longer survival."
+  all(itp-aca-2013-f-tjl, itp-aca-2013-f-um, itp-aca-2013-f-ut)
+
+claim itp-aca-2013-f-omit-tjl "Female mice, C2013 — survival still favors acarbose after excluding TJL."
+  from longevity
+  survival comparisons.itp-aca-2013-f.leave_one_site_out.tjl
+
+claim itp-aca-2013-f-omit-um "Female mice, C2013 — survival still favors acarbose after excluding UM."
+  from longevity
+  survival comparisons.itp-aca-2013-f.leave_one_site_out.um
+
+claim itp-aca-2013-f-omit-ut "Female mice, C2013 — survival still favors acarbose after excluding UT."
+  from longevity
+  survival comparisons.itp-aca-2013-f.leave_one_site_out.ut
+
+claim itp-aca-2013-f-robust "Female mice, C2013 — the pooled finding survives every single-site exclusion."
+  all(itp-aca-2013-f, itp-aca-2013-f-omit-tjl, itp-aca-2013-f-omit-um, itp-aca-2013-f-omit-ut)
+
+claim itp-f-both "Female mice — the two pooled cohort tests both support longer survival."
+  all(itp-aca-2009-f, itp-aca-2013-f)
+
+claim itp-f-robust "Female mice — support survives every single-site exclusion in both cohorts."
+  all(itp-aca-2009-f-robust, itp-aca-2013-f-robust)
+
+claim itp-both-sexes "Both sex-specific pooled tests support longer survival in both cohorts."
+  all(itp-m-both, itp-f-both)

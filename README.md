@@ -9,9 +9,19 @@
 
 Fat checks a claim against a pinned dataset, reports the uncertainty, and tracks which other claims rely on it. You can export a standalone Lean 4 certificate that checks the decision from the selected measurements.
 
+Write claims in [`.fat`](docs/language.md). This one asks whether more than half the Gentoo penguins in 2007 weighed at least 4 kg.
+
+```fat
+claim gentoo-2007
+  from palmer where species = "Gentoo" and year = "2007"
+  share(body_mass_g >= 4000) > 50% minimum 15
+```
+
+All 34 measured birds met the cutoff. The score rule supports the claim. Change the filters in the [complete study](examples/penguins/study.fat) to ask the same question about another cohort.
+
 ## Fatlib · v0.3
 
-Fatlib is the evidence library for Fat. It includes two research replays with pinned datasets and [48 linked claims](studies/fatlib.json). Each study has a source record, explicit assumptions and a reproducible statistical analysis. The [Fatlib guide](docs/fatlib.md) explains how to add evidence and compare revisions.
+Fatlib is the evidence library for Fat. It includes two research replays with pinned datasets and [48 linked claims](studies/fatlib.fat). Each study has a source record, explicit assumptions and a reproducible statistical analysis. The [Fatlib guide](docs/fatlib.md) explains how to add evidence and compare revisions.
 
 | Study | Question | What we found |
 | --- | --- | --- |
@@ -22,20 +32,21 @@ The two studies use public records from published experiments. Lean checks the v
 
 ## Try it
 
-Python 3.11+ with no runtime dependencies. The public dataset is included.
+Fat runs on Python 3.11+ with no runtime dependencies. The repository includes the datasets.
 
 ```sh
 git clone https://github.com/IMNOTAKAU/fat.git
 cd fat
-python -m fat studies/fatlib.json
-python -m fat studies/fatlib.json --json > fatlib.json
-python -m fat studies/fatlib.json --withdraw itp-aca-2009-f --against fatlib.json
+python -m fat examples/penguins/study.fat
+python -m fat studies/fatlib.fat
+python -m fat studies/fatlib.fat --json > fatlib.json
+python -m fat studies/fatlib.fat --withdraw itp-aca-2009-f --against fatlib.json
 ```
 
 ### Start with a simple proportion
 
 ```sh
-python -m fat examples/penguins/study.json --replay-by year
+python -m fat examples/penguins/study.fat --replay-by year
 ```
 
 **Do more than half the birds weigh at least 4 kg?** Our [worked example](examples/penguins/README.md) uses 342 measured penguins from the Palmer Archipelago. We ask this separately for three species across three years.
@@ -51,7 +62,7 @@ The Chinstrap sample in 2008 is **inconclusive**. Only five birds cleared the cu
 ### Withdraw one observation set
 
 ```sh
-python -m fat examples/penguins/study.json --withdraw gentoo-2008
+python -m fat examples/penguins/study.fat --withdraw gentoo-2008
 ```
 
 The Gentoo claim for all three years becomes inconclusive. The other species keep their original verdicts. The report retains the calculation behind the withdrawn decision.
@@ -61,9 +72,9 @@ The Gentoo claim for all three years becomes inconclusive. The other species kee
 Install [Lean via elan](https://lean-lang.org/install/). The repository pins Lean 4.35.0. The first run may download the toolchain.
 
 ```sh
-python -m fat examples/penguins/study.json --lean --save-lean replay.lean
+python -m fat examples/penguins/study.fat --lean --save-lean replay.lean
 lean replay.lean
-python -m fat studies/fatlib.json --lean --save-lean Fatlib.lean
+python -m fat studies/fatlib.fat --lean --save-lean Fatlib.lean
 lean Fatlib.lean
 ```
 
@@ -75,15 +86,18 @@ Anyone with the same Lean toolchain can check the exported file offline. It incl
 
 ```sh
 python -m pip install .
-fat examples/penguins/study.json --json --require gentoo-every-year
+fat examples/penguins/study.fat --compile
+fat examples/penguins/study.fat --json --require gentoo-every-year
 ```
+
+`--compile` prints the study definition as JSON without running the study. `--json` runs the study and prints its report. The evaluator accepts both `.fat` and the original JSON definitions.
 
 JSON output includes source hashes, included and missing record indices, assumptions, counts, intervals, dependency edges and withdrawals. The CLI exits with 0 after a successful run, 1 when a required claim lacks support, and 2 on invalid inputs or failed verification. A contradicted claim is a valid result.
 
 ```python
 from fat import evaluate
 
-report = evaluate("examples/penguins/study.json", withdraw=["gentoo-2008"])
+report = evaluate("examples/penguins/study.fat", withdraw=["gentoo-2008"])
 assert report["results"]["gentoo-every-year"]["verdict"] == "inconclusive"
 ```
 
@@ -93,6 +107,7 @@ The public example has six adjacent-year comparisons. One later outcome was inco
 
 ## Contribute
 
+- [Write a .fat file](docs/language.md)
 - [Fatlib format and revision history](docs/fatlib.md)
 - [Proportion study specification](docs/format.md)
 - [Contribution guidelines and governance](CONTRIBUTING.md)

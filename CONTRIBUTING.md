@@ -4,6 +4,8 @@ Anyone can propose studies, criticisms or code through public issues and pull re
 
 ## Studies
 
+Use the [Fat language](docs/language.md) for new studies. Run `python -m fat path/to/study.fat --compile` to inspect the rules. For the two bundled studies, keep the JSON definitions in sync with the native files. The test suite compares the compiled definitions field by field.
+
 Include a reproducible source link, redistribution terms, dataset hash, measurement units, missing-data policy and sampling assumptions. Identify exploratory choices. For a prospective claim, publish the study plan before outcomes become available and preserve the original revision. Include negative and inconclusive outcomes. Use public, non-sensitive data that can be shared in full.
 
 For corrections, link to the superseded revision, document what changed, and show which verdicts moved. Use `--withdraw` to demonstrate the effect of a contested premise. Reviewers should check the selected population and exclusions against the source independently of the proof.
@@ -16,7 +18,7 @@ Run from the repository root with Python 3.11+ and the pinned Lean toolchain.
 
 ```sh
 python -m unittest discover -s tests -v
-python -m fat examples/penguins/study.json --lean --replay-by year
+python -m fat examples/penguins/study.fat --lean --replay-by year
 ```
 
 ## Decisions

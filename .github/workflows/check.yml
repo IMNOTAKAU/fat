@@ -28,10 +28,12 @@ jobs:
       - name: Exercise the installed CLI and standalone certificate
         run: |
           python -m pip install .
-          fat examples/penguins/study.json --replay-by year --lean --require gentoo-every-year --save-lean replay.lean
+          fat examples/penguins/study.fat --compile > compiled.json
+          python -c "import json; assert json.load(open('compiled.json')) == json.load(open('examples/penguins/study.json'))"
+          fat examples/penguins/study.fat --replay-by year --lean --require gentoo-every-year --save-lean replay.lean
           lean replay.lean
       - name: Replay both studies and check Fatlib
         run: |
-          fat studies/fatlib.json --json --lean --save-lean Fatlib.lean --require itp-both-sexes > fatlib.json
+          fat studies/fatlib.fat --json --lean --save-lean Fatlib.lean --require itp-both-sexes > fatlib.json
           lean Fatlib.lean
-          fat studies/fatlib.json --withdraw itp-aca-2009-f --against fatlib.json --lean
+          fat studies/fatlib.fat --withdraw itp-aca-2009-f --against fatlib.json --lean

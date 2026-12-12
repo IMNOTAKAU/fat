@@ -7,7 +7,7 @@ from fat.engine import NO, UNKNOWN, YES
 
 
 class PublicFatlib(unittest.TestCase):
-    study = Path(__file__).resolve().parents[1] / "studies" / "fatlib.json"
+    study = Path(__file__).resolve().parents[1] / "studies" / "fatlib.fat"
 
     def test_public_questions(self):
         report = evaluate(self.study)

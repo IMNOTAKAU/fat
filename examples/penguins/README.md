@@ -11,7 +11,7 @@ For the 2008 Chinstrap cohort, 5 of 18 birds meet the threshold. With a target o
 Run from the repository root.
 
 ```sh
-python -m fat examples/penguins/study.json --json --replay-by year
+python -m fat examples/penguins/study.fat --json --replay-by year
 ```
 
 Each species contributes 2007 → 2008 and 2008 → 2009. Chinstrap contributes the one unresolved later outcome followed by the one abstention of the score rule. These pairs share observations, so interpreting them as independent trials would overstate the evidence.
@@ -20,4 +20,4 @@ Each species contributes 2007 → 2008 and 2008 → 2009. Chinstrap contributes 
 
 Allison Marie Horst, Alison Presmanes Hill and Kristen B. Gorman, [palmerpenguins](https://doi.org/10.5281/zenodo.3960218). Field data by Kristen Gorman and Palmer Station Antarctica LTER. See [Gorman, Williams and Fraser (2014)](https://doi.org/10.1371/journal.pone.0090081).
 
-The file [penguins.csv](penguins.csv) is copied byte-for-byte from [upstream commit 8957207](https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [study.json](study.json) records its SHA-256 digest.
+The file [penguins.csv](penguins.csv) is copied byte-for-byte from [upstream commit 8957207](https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [study.fat](study.fat) records its SHA-256 digest.

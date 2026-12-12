@@ -4,21 +4,18 @@ An entry is a claim with a stable ID, a statement, a rule and a path back to the
 
 ## Follow a claim
 
-[Fatlib](../studies/fatlib.json) asks whether both pooled acarbose comparisons support longer survival for each sex, across two cohorts. For example:
+[Fatlib](../studies/fatlib.fat) asks whether both pooled acarbose comparisons support longer survival for each sex, across two cohorts. For example:
 
-```json
-{
-  "id": "itp-f-both",
-  "statement": "Female mice — the two pooled cohort tests both support longer survival.",
-  "all_of": ["itp-aca-2009-f", "itp-aca-2013-f"]
-}
+```fat
+claim itp-f-both "Female mice — the two pooled cohort tests both support longer survival."
+  all(itp-aca-2009-f, itp-aca-2013-f)
 ```
 
 Each child points to a test in [the longevity replay](../studies/longevity/README.md). To see how the conclusion depends on the 2009 result, save an unchanged report, then withhold that result:
 
 ```sh
-python -m fat studies/fatlib.json --json > fatlib.json
-python -m fat studies/fatlib.json --withdraw itp-aca-2009-f --against fatlib.json
+python -m fat studies/fatlib.fat --json > fatlib.json
+python -m fat studies/fatlib.fat --withdraw itp-aca-2009-f --against fatlib.json
 ```
 
 Both the female summary and the two-sex summary become inconclusive. The male summary retains support. Withdrawal represents distrust of a single decision. For the separate question of what happens when records from one site are excluded, the longevity adapter actually repeats the analysis for each possible omission.
@@ -29,7 +26,7 @@ Save the previous JSON report before changing inputs. Add or correct evidence, b
 
 ## Add a source without writing code
 
-A library JSON file contains integer `version` 2, a nonempty `release` string, `sources` and `claims`. Store each source in a sibling folder named after the source ID. The source has five fields.
+Write a [`fatlib` declaration](language.md#fatlib) or use the compiled JSON format. The JSON object contains integer `version` 2, a nonempty `release` string, `sources` and `claims`. Store each source in a sibling folder named after the source ID. The source has five fields.
 
 | Field | Meaning |
 | --- | --- |
@@ -65,4 +62,4 @@ Claims can link across sources. A conjunction combines decisions only and has no
 
 The evaluator verifies hashes, runs study code and resolves dependencies. Python calculates statistical estimates, interval endpoints and the historical predictions. For a v2 result, Lean receives integer comparisons or the relevant signs and rational p-value derived from the decimal representation of the computed inputs. Lean checks threshold decisions and conjunctions. It does not rerun the statistical estimators, audit the training split, interpret free text or attest to the source. `--against` is a reporting feature outside the proof.
 
-Run `python -m fat studies/fatlib.json --lean --save-lean Fatlib.lean` and then `lean Fatlib.lean` to check the decisions. The JSON report contains the full evidence. Hashes identify exact files. Different numerical libraries or Python versions may differ in the final digits of estimates, so compare evidence and decisions before treating a changed report digest as a scientific change.
+Run `python -m fat studies/fatlib.fat --lean --save-lean Fatlib.lean` and then `lean Fatlib.lean` to check the decisions. The JSON report contains the full evidence. Hashes identify exact files. Different numerical libraries or Python versions may differ in the final digits of estimates, so compare evidence and decisions before treating a changed report digest as a scientific change.

@@ -1,6 +1,6 @@
 # Study format v1
 
-A study is a UTF-8 JSON object. Use [the penguin study](../examples/penguins/study.json) as a complete example. The evaluator rejects unknown fields, duplicate keys, missing references, repeated claim IDs, and dependency cycles.
+Write a [native study](../examples/penguins/study.fat) in the [Fat language](language.md) or supply its [JSON equivalent](../examples/penguins/study.json). This page describes the compiled v1 schema. The evaluator rejects unknown fields, duplicate keys, missing references, repeated claim IDs, and dependency cycles.
 
 | Field | Meaning |
 | --- | --- |
@@ -13,7 +13,7 @@ IDs match `[a-z][a-z0-9_-]{0,63}`. Source IDs and claim IDs have separate namesp
 
 ## Sources
 
-Each has an `id`, a provenance `url` (HTTPS), a local `file` beside the JSON, and the lowercase `sha256` of its exact bytes. File names use ASCII letters, digits, hyphens and underscores followed by `.csv`. A study can declare multiple sources. Fat works offline and trusts whoever pinned those bytes to the URL. Review provenance separately.
+Each has an `id`, a provenance `url` (HTTPS), a local `file` beside the study, and the lowercase `sha256` of its exact bytes. File names use ASCII letters, digits, hyphens and underscores followed by `.csv`. A study can declare multiple sources. Fat works offline and trusts whoever pinned those bytes to the URL. Review provenance separately.
 
 Use comma-separated UTF-8 CSV with unique column names. Encode units in column names. In v1 each record is one observation. Check for duplicate subjects and overlapping cohorts before interpreting results. JSON record indices start at 1 after the header, counting CSV records, including excluded records.
 
@@ -64,6 +64,6 @@ The exercise measures agreement with later decisions under the same rule. It can
 
 A certificate imports only Lean's standard library. It includes the selected, scaled measurements, cutoff, target and minimum for each active leaf. Lean recomputes hits and decisions and checks conjunctions. The general theorems in [Kernel.lean](../fat/Kernel.lean) establish the direction of support and the condition for support of a conjunction. Withdrawals are explicit inputs. The generated theorem for a withdrawn node checks the declared override only.
 
-Python performs CSV parsing, cohort selection, hashing, scaling, interval display and historical scoring. Lean does not verify those operations, the sampling assumptions, or correspondence with the world. To compare a certificate against observations, regenerate it from the same checkout, flags and pinned data and compare the files. The SHA-256 comments identify the input JSON bytes and the canonical report (Python JSON with sorted keys, ASCII escaping and compact separators). Use signed commits if you need to authenticate a release.
+Python compiles .fat syntax and performs CSV parsing, cohort selection, hashing, scaling, interval display and historical scoring. Lean does not verify those operations, the sampling assumptions, or correspondence with the world. To compare a certificate against observations, regenerate it from the same checkout, flags and pinned data and compare the files. The SHA-256 comments identify the exact input bytes (.fat or JSON) and the canonical report (Python JSON with sorted keys, ASCII escaping and compact separators). Use signed commits if you need to authenticate a release.
 
 Certificates contain the selected values in plain text. Publish only data cleared for redistribution.

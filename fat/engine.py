@@ -1,4 +1,4 @@
-"""Evaluate version 1 studies. No network calls, scripts, or expression evaluation."""
+"""Load Fat or JSON, evaluate v1 studies and resolve claim dependencies."""
 
 import csv
 import io
@@ -8,6 +8,8 @@ import re
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlsplit
+
+from .language import compile_fat
 
 YES = "supported"
 NO = "contradicted"
@@ -165,7 +167,10 @@ def evaluate(path, withdraw=()):
     """Return an auditable report, with dependencies ordered before their consumers."""
     path = Path(path).resolve()
     raw = path.read_bytes()
-    spec = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+    if path.suffix.lower() == ".fat":
+        spec = compile_fat(raw.decode("utf-8-sig"), str(path))
+    else:
+        spec = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
     if isinstance(spec, dict) and spec.get("version") == 2:
         from .fatlib import evaluate_fatlib
 

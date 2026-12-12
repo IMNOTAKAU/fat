@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import certificate, evaluate
+from . import certificate, compile_fat, evaluate
 from .fatlib import changes
 from .history import replay
 
@@ -96,7 +96,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Replay a Fat study or a Fatlib collection."
     )
-    parser.add_argument("study", type=Path)
+    parser.add_argument("study", type=Path, help="a .fat source file or a JSON study")
+    parser.add_argument(
+        "--compile",
+        action="store_true",
+        help="print the JSON definition of a .fat file without evaluating it",
+    )
     parser.add_argument(
         "--against",
         type=Path,
@@ -133,6 +138,26 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     try:
+        if args.compile:
+            if args.study.suffix.lower() != ".fat":
+                raise ValueError("--compile expects a .fat source file")
+            if any(
+                (
+                    args.against,
+                    args.json,
+                    args.lean,
+                    args.replay_by,
+                    args.save_lean,
+                    args.withdraw,
+                    args.require,
+                )
+            ):
+                raise ValueError("--compile cannot be combined with evaluation options")
+            spec = compile_fat(
+                args.study.read_bytes().decode("utf-8-sig"), str(args.study)
+            )
+            print(json.dumps(spec, indent=2, allow_nan=False))
+            return 0
         report = evaluate(args.study, args.withdraw)
         if args.against:
             if report["version"] != 2:
