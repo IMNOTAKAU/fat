@@ -2,6 +2,18 @@
 
 **Fat : Biology :: Lean : Mathematics**
 
+I've been wondering since I was 14, why do we have to die?
+
+How is it that we can manipulate singular silicon atoms, yet remain so blind when it comes to carbon?
+
+I find it a colossal embarrassment for our species.
+
+Maths got slaughtered in 2026 and I fucking loved it.
+
+It's time to kill biology the same way.
+
+---
+
 [![Verify](https://github.com/IMNOTAKAU/fat/actions/workflows/check.yml/badge.svg)](https://github.com/IMNOTAKAU/fat/actions/workflows/check.yml) · [Atlas](https://imnotakau.github.io/fat-atlas/) · [Language](docs/language.md) · [Fatlib](https://github.com/IMNOTAKAU/fatlib) · [Labs](https://github.com/IMNOTAKAU/fat-labs)
 
 Write a claim, pin its evidence, and check which conclusions survive a change in assumptions. Runs offline on Python 3.11+ with zero runtime dependencies. Install the wheel to get just the verifier and CLI.
