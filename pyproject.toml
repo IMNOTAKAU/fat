@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biowitness"
+version = "0.1.0"
+description = "Replay biological claims from pinned observations with optional Lean certificates"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+biowitness = "biowitness.__main__:main"
+
+[tool.setuptools]
+packages = ["biowitness"]
+
+[tool.setuptools.package-data]
+biowitness = ["Kernel.lean"]

@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "assumptions": [
+    "Each recorded bird counts once within its species and study year.",
+    "The score interval assumes independent observations with a common probability within each cohort.",
+    "Only birds with recorded body mass enter the denominator."
+  ],
+  "sources": [
+    {
+      "id": "palmer",
+      "file": "penguins.csv",
+      "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+      "url": "https://github.com/allisonhorst/palmerpenguins/blob/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv"
+    }
+  ],
+  "claims": [
+    {
+      "id": "gentoo-2007",
+      "source": "palmer",
+      "where": {
+        "species": "Gentoo",
+        "year": "2007"
+      },
+      "column": "body_mass_g",
+      "at_least": "4000",
+      "above_pct": 50,
+      "min_n": 15
+    },
+    {
+      "id": "gentoo-2008",
+      "source": "palmer",
+      "where": {
+        "species": "Gentoo",
+        "year": "2008"
+      },
+      "column": "body_mass_g",
+      "at_least": "4000",
+      "above_pct": 50,
+      "min_n": 15
+    },
+    {
+      "id": "gentoo-2009",
+      "source": "palmer",
+      "where": {
+        "species": "Gentoo",
+        "year": "2009"
+      },
+      "column": "body_mass_g",
+      "at_least": "4000",
+      "above_pct": 50,
+      "min_n": 15
+    },
+    {
+      "id": "gentoo-every-year",
+      "all_of": [
+        "gentoo-2007",
+        "gentoo-2008",
+        "gentoo-2009"
+      ]
+    },
+    {
+      "id": "adelie-2007",
+      "source": "palmer",
+      "where": {
+        "species": "Adelie",
+        "year": "2007"
+      },
+      "column": "body_mass_g",
+      "at_least": "4000",
+      "above_pct": 50,
+      "min_n": 15
+    },
+    {
+      "id": "adelie-2008",
+      "source": "palmer",
+      "where": {
+        "species": "Adelie",
+        "year": "2008"
+      },
+      "column": "body_mass_g",
+      "at_least": "4000",
+      "above_pct": 50,
+      "min_n": 15
+    },
+    {
+      "id": "adelie-2009",
+      "source": "palmer",
+      "where": {
+        "species": "Adelie",
+        "year": "2009"
+      },
+      "column": "body_mass_g",
+      "at_least": "4000",
+      "above_pct": 50,
+      "min_n": 15
+    },
+    {
+      "id": "adelie-every-year",
+      "all_of": [
+        "adelie-2007",
+        "adelie-2008",
+        "adelie-2009"
+      ]
+    },
+    {
+      "id": "chinstrap-2007",
+      "source": "palmer",
+      "where": {
+        "species": "Chinstrap",
+        "year": "2007"
+      },
+      "column": "body_mass_g",
+      "at_least": "4000",
+      "above_pct": 50,
+      "min_n": 15
+    },
+    {
+      "id": "chinstrap-2008",
+      "source": "palmer",
+      "where": {
+        "species": "Chinstrap",
+        "year": "2008"
+      },
+      "column": "body_mass_g",
+      "at_least": "4000",
+      "above_pct": 50,
+      "min_n": 15
+    },
+    {
+      "id": "chinstrap-2009",
+      "source": "palmer",
+      "where": {
+        "species": "Chinstrap",
+        "year": "2009"
+      },
+      "column": "body_mass_g",
+      "at_least": "4000",
+      "above_pct": 50,
+      "min_n": 15
+    },
+    {
+      "id": "chinstrap-every-year",
+      "all_of": [
+        "chinstrap-2007",
+        "chinstrap-2008",
+        "chinstrap-2009"
+      ]
+    },
+    {
+      "id": "all-species-every-year",
+      "all_of": [
+        "gentoo-every-year",
+        "adelie-every-year",
+        "chinstrap-every-year"
+      ]
+    }
+  ]
+}
