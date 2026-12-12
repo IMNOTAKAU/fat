@@ -31,7 +31,7 @@ Write a [`fatlib` declaration](language.md#fatlib) or use the compiled JSON form
 | Field | Meaning |
 | --- | --- |
 | id | Stable lower-case identifier starting with a letter. Follow with letters, digits, hyphens or underscores. Maximum 64 characters. |
-| kind | `cancer` and `longevity` run the bundled analyses. `snapshot` reads a single JSON object of published measurements. |
+| kind | `cancer`, `longevity` and [`comovement`](../studies/comovement/README.md) run the bundled analyses. `snapshot` reads a single JSON object of published measurements. |
 | url | Public HTTPS provenance link |
 | files | Mapping of local filenames to lowercase SHA-256 digests of their exact bytes |
 | assumptions | Nonempty list of sampling, interpretation and uncertainty assumptions |

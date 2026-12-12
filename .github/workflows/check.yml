@@ -37,3 +37,5 @@ jobs:
           fat studies/fatlib.fat --json --lean --save-lean Fatlib.lean --require itp-both-sexes > fatlib.json
           lean Fatlib.lean
           fat studies/fatlib.fat --withdraw itp-aca-2009-f --against fatlib.json --lean
+      - name: Check the later-cohort prediction
+        run: fat studies/comovement.fat --lean --require historical

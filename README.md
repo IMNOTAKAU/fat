@@ -19,6 +19,16 @@ claim gentoo-2007
 
 All 34 measured birds met the cutoff. The score rule supports the claim. Change the filters in the [complete study](examples/penguins/study.fat) to ask the same question about another cohort.
 
+## A prediction that failed
+
+Do unusually long-lived male and female control mice appear at the same labs in the same years? Across 9,591 mice in 16 cohorts, the adjusted correlation was +0.369. We [froze a test](studies/comovement/plan.md) for two later cohorts. The first 594 additional mice gave **−0.156 across three labs**. The prediction required both years to be positive. The 2022 endpoint remains unavailable in this release.
+
+```sh
+python -m fat studies/comovement.fat
+```
+
+The [analysis](studies/comovement/README.md) includes the control records, assumptions and sensitivity checks. The [five claims](studies/comovement.fat) are a separate collection so the original Fatlib replay stays reproducible.
+
 ## Fatlib · v0.3
 
 Fatlib is the evidence library for Fat. It includes two research replays with pinned datasets and [48 linked claims](studies/fatlib.fat). Each study has a source record, explicit assumptions and a reproducible statistical analysis. The [Fatlib guide](docs/fatlib.md) explains how to add evidence and compare revisions.

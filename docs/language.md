@@ -65,7 +65,7 @@ claim majority "A majority replicated by direction and significance."
 
 The observed fraction is 42/97, so `majority` is contradicted. This comparison concerns the recorded effects. It makes no inference about a population proportion.
 
-The header names the evidence release. Each source declares its adapter, URL, one or more pinned files and one or more assumptions, in that order. Use `snapshot` for one JSON file of measurements. The bundled `cancer` and `longevity` adapters compute their own metrics. Each claim has a quoted statement followed by `from SOURCE` and one comparison, or by `all(...)` alone.
+The header names the evidence release. Each source declares its adapter, URL, one or more pinned files and one or more assumptions, in that order. Use `snapshot` for one JSON file of measurements. The bundled `cancer`, `longevity` and `comovement` adapters compute their own metrics. Each claim has a quoted statement followed by `from SOURCE` and one comparison, or by `all(...)` alone.
 
 | Expression | Question |
 | --- | --- |

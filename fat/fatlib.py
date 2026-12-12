@@ -50,7 +50,10 @@ def _study(root, source):
         return json.loads(
             raw.decode(), object_pairs_hook=unique, parse_constant=_reject
         )
-    if source["kind"] == "cancer":
+    if source["kind"] == "comovement":
+        require(set(files) == {"controls.csv"}, "expected controls.csv")
+        from .comovement import run
+    elif source["kind"] == "cancer":
         require(set(files) == {"effects.csv"}, "expected cancer effects.csv")
         from .cancer import run
     elif source["kind"] == "longevity":

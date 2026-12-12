@@ -1,0 +1,19 @@
+fatlib "control-survival-1"
+
+source comovement using comovement
+  url "https://phenome.jax.org/projects/ITP1"
+  file "controls.csv" sha256 "2b229c493d50db4d8b5612f847fe6a19a0917c3556ceb1ca5ed8ed8b691f804c"
+  assume "Removals are non-informative within sex, site and cohort. Survival is restricted to 1000 days."
+  assume "Cohort years are exchangeable for the exploratory permutation check. Temporal changes may violate this."
+  assume "Six baseline means are fixed from the historical cohorts. Later years must pass separately."
+
+claim historical "The historical correlation across lab-year pairs is positive."
+  from comovement history.r > 0
+claim agreement "More than half the historical pairs have the same sign."
+  from comovement share history.agree / history.pairs > 50%
+claim check-2021 "Male and female deviations have a positive sum of products in 2021."
+  from comovement test.2021.product > 0
+claim check-2022 "Male and female deviations have a positive sum of products in 2022."
+  from comovement test.2022.product > 0
+claim both-years "Both later cohorts meet the frozen directional prediction."
+  all(check-2021, check-2022)
