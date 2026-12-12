@@ -166,15 +166,30 @@ def evaluate(path, withdraw=()):
     path = Path(path).resolve()
     raw = path.read_bytes()
     spec = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+    if isinstance(spec, dict) and spec.get("version") == 2:
+        from .library import evaluate_library
+
+        return evaluate_library(path.parent, spec, sha256(raw).hexdigest(), withdraw)
     fields(spec, "version assumptions sources claims")
     require(
         type(spec["version"]) is int and spec["version"] == 1, "unsupported version"
     )
     require(strings(spec["assumptions"]), "expected explicit assumptions")
     tables = read_sources(path.parent, spec["sources"])
-    require(type(spec["claims"]) is list and spec["claims"], "expected nonempty claims")
+    return {
+        "version": 1,
+        "study_sha256": sha256(raw).hexdigest(),
+        "sources": spec["sources"],
+        "assumptions": spec["assumptions"],
+        **resolve(spec["claims"], withdraw, lambda rule: measure(rule, tables)),
+    }
+
+
+def resolve(claims, withdraw, leaf):
+    """Common DAG evaluator. Validate and visit inputs even for withdrawn claims."""
+    require(type(claims) is list and claims, "expected nonempty claims")
     rules = {}
-    for rule in spec["claims"]:
+    for rule in claims:
         require(type(rule) is dict and "id" in rule, "missing claim id")
         key = identifier(rule["id"])
         require(key not in rules, f"duplicate claim: {key}")
@@ -201,7 +216,7 @@ def evaluate(path, withdraw=()):
             state = NO if NO in states else UNKNOWN if UNKNOWN in states else YES
             result = {"verdict": state, "mixed": YES in states and NO in states}
         else:
-            result = measure(rule, tables)
+            result = leaf(rule)
         if key in withdrawn:
             result["before_withdrawal"] = result["verdict"]
             result["verdict"] = UNKNOWN
@@ -213,10 +228,6 @@ def evaluate(path, withdraw=()):
     for key in rules:
         visit(key)
     return {
-        "version": 1,
-        "study_sha256": sha256(raw).hexdigest(),
-        "sources": spec["sources"],
-        "assumptions": spec["assumptions"],
         "withdrawn": sorted(withdrawn),
         "results": checked,
     }

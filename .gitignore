@@ -9,3 +9,5 @@ dist/
 *.ilean
 /replay.lean
 /report.json
+/library.lean
+/library.json

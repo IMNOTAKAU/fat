@@ -32,6 +32,27 @@ def both : Verdict → Verdict → Verdict
 
 def every (xs : List Verdict) : Verdict := xs.foldr both supported
 
+-- Reported numerical quantities enter as fractions with positive denominators.
+def exceeds (a b : Int) : Verdict :=
+  if a > b then supported else contradicted
+
+def positiveInterval (lo hi : Int) : Verdict :=
+  if lo > 0 then supported else if hi < 0 then contradicted else inconclusive
+
+def survival (z : Int) (p denom : Nat) : Verdict :=
+  if denom = 0 ∨ p * 20 ≥ denom ∨ z = 0 then inconclusive
+  else if z > 0 then supported else contradicted
+
+theorem survival_support (z : Int) (p denom : Nat)
+    (h : survival z p denom = supported) : z > 0 ∧ p * 20 < denom := by
+  unfold survival at h
+  split at h
+  · contradiction
+  next h' =>
+    split at h
+    · omega
+    · contradiction
+
 theorem support_direction (k n p minimum : Nat)
     (h : classify k n p minimum = supported) :
     minimum ≤ n ∧ n*p < 100*k := by

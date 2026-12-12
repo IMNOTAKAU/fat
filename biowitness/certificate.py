@@ -29,6 +29,20 @@ def certificate(report):
             deps = [names[k] for k in rule["all_of"]]
             term = f"every [{', '.join(deps)}]"
             proof = f"simp only [{name}, {', '.join(d + '_result' for d in deps)}]\n  decide"
+        elif "terms" in result:
+            terms = result["terms"]
+            if terms is None:
+                term = "inconclusive -- unavailable estimate"
+            elif "interval_above_zero" in rule:
+                lo, hi = terms
+                term = f"positiveInterval ({lo}) ({hi})"
+            elif "survival" in rule:
+                z, p, denom = terms
+                term = f"survival ({z}) {p} {denom}"
+            else:
+                a, b = terms
+                term = f"exceeds ({a}) ({b})"
+            proof = "decide +kernel"
         else:
             term = f"check {result['values']} {result['cutoff']} {rule['above_pct']} {rule['min_n']}"
             proof = "decide +kernel"

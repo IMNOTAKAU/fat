@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import certificate, evaluate
 from .history import replay
+from .library import changes
 
 
 def verify(code):
@@ -43,6 +44,21 @@ def verify(code):
 
 
 def display(report):
+    if report["version"] == 2:
+        print("Library", report["release"], "|", len(report["results"]), "claims")
+        for key, row in report["results"].items():
+            flag = " [withdrawn]" if key in report["withdrawn"] else ""
+            detail = row["statement"]
+            if "metrics" in row:
+                detail += f"  {row['metrics']}"
+            print(f"{row['verdict']:14} {key}{flag}\n  {detail}")
+        if "diff" in report:
+            print("Changes since", report["diff"]["previous_release"])
+            for source in report["diff"]["changed_sources"]:
+                print("Source changed:", source)
+            for key, change in report["diff"]["changed"].items():
+                print(f"{key}: {change['from']} -> {change['to']}")
+        return
     for assumption in report["assumptions"]:
         print("Assumption:", assumption)
     for key, result in report["results"].items():
@@ -77,8 +93,16 @@ def display(report):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Replay a BioWitness v1 study.")
+    parser = argparse.ArgumentParser(
+        description="Replay a BioWitness study or evidence library."
+    )
     parser.add_argument("study", type=Path)
+    parser.add_argument(
+        "--against",
+        type=Path,
+        metavar="REPORT",
+        help="compare a v2 library with an earlier JSON report",
+    )
     parser.add_argument(
         "--json", action="store_true", help="emit a full machine-readable report"
     )
@@ -110,7 +134,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         report = evaluate(args.study, args.withdraw)
+        if args.against:
+            if report["version"] != 2:
+                raise ValueError("--against needs a v2 library")
+            report["diff"] = changes(args.against, report)
         if args.replay_by:
+            if report["version"] != 1:
+                raise ValueError("--replay-by needs a v1 study")
             report["history"] = replay(report, args.replay_by)
         for key in args.require:
             if key not in report["results"]:
