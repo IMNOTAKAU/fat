@@ -2,12 +2,12 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from biowitness import evaluate
-from biowitness.engine import NO, UNKNOWN, YES
+from fat import evaluate
+from fat.engine import NO, UNKNOWN, YES
 
 
-class PublicLibrary(unittest.TestCase):
-    study = Path(__file__).resolve().parents[1] / "studies" / "library.json"
+class PublicFatlib(unittest.TestCase):
+    study = Path(__file__).resolve().parents[1] / "studies" / "fatlib.json"
 
     def test_public_questions(self):
         report = evaluate(self.study)

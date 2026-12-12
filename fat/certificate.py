@@ -7,7 +7,7 @@ from importlib.resources import files
 
 def certificate(report):
     """Generate from a trusted evaluate() result. Only integers and fixed names enter terms."""
-    kernel = files("biowitness").joinpath("Kernel.lean").read_text(encoding="utf-8")
+    kernel = files("fat").joinpath("Kernel.lean").read_text(encoding="utf-8")
     digest = sha256(
         json.dumps(report, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
@@ -15,7 +15,7 @@ def certificate(report):
         kernel,
         f"-- Study SHA-256: {report['study_sha256']}",
         f"-- Report SHA-256 (canonical JSON): {digest}",
-        "open BioWitness BioWitness.Verdict",
+        "open Fat Fat.Verdict",
         "set_option maxRecDepth 10000",
         "set_option maxHeartbeats 2000000",
         "",

@@ -1,8 +1,8 @@
 import Std
 
-/- BioWitness v1. The formal boundary begins at selected, scaled observations.
+/- Fat v1. The formal boundary begins at selected, scaled observations.
    All inequalities are exact. No probability model is asserted by the kernel. -/
-namespace BioWitness
+namespace Fat
 
 inductive Verdict where
   | supported
@@ -76,4 +76,4 @@ theorem every_supported (xs : List Verdict) :
     change both a (every xs) = supported ↔ _
     simp [pair, ih]
 
-end BioWitness
+end Fat

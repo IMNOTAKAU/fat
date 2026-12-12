@@ -11,7 +11,7 @@ For the 2008 Chinstrap cohort, 5 of 18 birds meet the threshold. With a target o
 Run from the repository root.
 
 ```sh
-python -m biowitness examples/penguins/study.json --json --replay-by year
+python -m fat examples/penguins/study.json --json --replay-by year
 ```
 
 Each species contributes 2007 → 2008 and 2008 → 2009. Chinstrap contributes the one unresolved later outcome followed by the one abstention of the score rule. These pairs share observations, so interpreting them as independent trials would overstate the evidence.

@@ -28,10 +28,10 @@ jobs:
       - name: Exercise the installed CLI and standalone certificate
         run: |
           python -m pip install .
-          biowitness examples/penguins/study.json --replay-by year --lean --require gentoo-every-year --save-lean replay.lean
+          fat examples/penguins/study.json --replay-by year --lean --require gentoo-every-year --save-lean replay.lean
           lean replay.lean
-      - name: Replay both studies and check the evidence library
+      - name: Replay both studies and check Fatlib
         run: |
-          biowitness studies/library.json --json --lean --save-lean library.lean --require itp-both-sexes > library.json
-          lean library.lean
-          biowitness studies/library.json --withdraw itp-aca-2009-f --against library.json --lean
+          fat studies/fatlib.json --json --lean --save-lean Fatlib.lean --require itp-both-sexes > fatlib.json
+          lean Fatlib.lean
+          fat studies/fatlib.json --withdraw itp-aca-2009-f --against fatlib.json --lean

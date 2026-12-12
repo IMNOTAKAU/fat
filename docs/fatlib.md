@@ -1,10 +1,10 @@
-# Evidence library v2
+# Fatlib (schema v2)
 
-An entry is a claim with a stable ID, a statement, a rule and a path back to the source. Findings that disagree can coexist. The library recalculates every result from local files on each run. The Git revision records the rule and input history. A frozen release includes a JSON report and a standalone Lean certificate.
+An entry is a claim with a stable ID, a statement, a rule and a path back to the source. Findings that disagree can coexist. Fatlib recalculates every result from local files on each run. The Git revision records the rule and input history. A frozen release includes a JSON report and a standalone Lean certificate.
 
 ## Follow a claim
 
-[The library](../studies/library.json) asks whether both pooled acarbose comparisons support longer survival for each sex, across two cohorts. For example:
+[Fatlib](../studies/fatlib.json) asks whether both pooled acarbose comparisons support longer survival for each sex, across two cohorts. For example:
 
 ```json
 {
@@ -17,8 +17,8 @@ An entry is a claim with a stable ID, a statement, a rule and a path back to the
 Each child points to a test in [the longevity replay](../studies/longevity/README.md). To see how the conclusion depends on the 2009 result, save an unchanged report, then withhold that result:
 
 ```sh
-python -m biowitness studies/library.json --json > library.json
-python -m biowitness studies/library.json --withdraw itp-aca-2009-f --against library.json
+python -m fat studies/fatlib.json --json > fatlib.json
+python -m fat studies/fatlib.json --withdraw itp-aca-2009-f --against fatlib.json
 ```
 
 Both the female summary and the two-sex summary become inconclusive. The male summary retains support. Withdrawal represents distrust of a single decision. For the separate question of what happens when records from one site are excluded, the longevity adapter actually repeats the analysis for each possible omission.
@@ -65,4 +65,4 @@ Claims can link across sources. A conjunction combines decisions only and has no
 
 The evaluator verifies hashes, runs study code and resolves dependencies. Python calculates statistical estimates, interval endpoints and the historical predictions. For a v2 result, Lean receives integer comparisons or the relevant signs and rational p-value derived from the decimal representation of the computed inputs. Lean checks threshold decisions and conjunctions. It does not rerun the statistical estimators, audit the training split, interpret free text or attest to the source. `--against` is a reporting feature outside the proof.
 
-Run `python -m biowitness studies/library.json --lean --save-lean library.lean` and then `lean library.lean` to check the decisions. The JSON report contains the full evidence. Hashes identify exact files. Different numerical libraries or Python versions may differ in the final digits of estimates, so compare evidence and decisions before treating a changed report digest as a scientific change.
+Run `python -m fat studies/fatlib.json --lean --save-lean Fatlib.lean` and then `lean Fatlib.lean` to check the decisions. The JSON report contains the full evidence. Hashes identify exact files. Different numerical libraries or Python versions may differ in the final digits of estimates, so compare evidence and decisions before treating a changed report digest as a scientific change.

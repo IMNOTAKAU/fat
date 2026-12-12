@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from biowitness.cancer import _predict, _prepare, _scores, run
+from fat.cancer import _predict, _prepare, _scores, run
 
 STUDY = Path(__file__).resolve().parents[1] / "studies" / "cancer"
 

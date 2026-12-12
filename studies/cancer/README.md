@@ -4,7 +4,7 @@
 
 ## What reproduced
 
-BioWitness uses the authors’ machine-readable statistical tables to reconstruct the numerical positive subset of Table 1 in [Errington et al., eLife 71601](https://doi.org/10.7554/eLife.71601). The complete study reports 188 outcomes from 158 effects in 50 experiments across 23 papers. We group internal repeats by paper, experiment and effect. We exclude 22 originally null claims, 35 positive claims based on representative images and 4 remaining effects with incomplete numerical pairs. This leaves **97 original positive effects** with 112 replication outcomes in 19 papers.
+Fat uses the authors’ machine-readable statistical tables to reconstruct the numerical positive subset of Table 1 in [Errington et al., eLife 71601](https://doi.org/10.7554/eLife.71601). The complete study reports 188 outcomes from 158 effects in 50 experiments across 23 papers. We group internal repeats by paper, experiment and effect. We exclude 22 originally null claims, 35 positive claims based on representative images and 4 remaining effects with incomplete numerical pairs. This leaves **97 original positive effects** with 112 replication outcomes in 19 papers.
 
 An original positive claim is the authors’ interpretation. Seven of the eligible original p-values exceed 0.05. A replication counts as successful for this specific endpoint when its estimate points in the original direction with a two-sided p-value below 0.05.
 
@@ -22,7 +22,7 @@ Run from the repository root with Python 3.11 or later. The benchmark works offl
 
 ```python
 from pathlib import Path
-from biowitness.cancer import run
+from fat.cancer import run
 
 report = run(Path("studies/cancer"))
 print(report["counts"])

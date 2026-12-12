@@ -9,8 +9,8 @@ import tempfile
 from pathlib import Path
 
 from . import certificate, evaluate
+from .fatlib import changes
 from .history import replay
-from .library import changes
 
 
 def verify(code):
@@ -45,7 +45,7 @@ def verify(code):
 
 def display(report):
     if report["version"] == 2:
-        print("Library", report["release"], "|", len(report["results"]), "claims")
+        print("Fatlib", report["release"], "|", len(report["results"]), "claims")
         for key, row in report["results"].items():
             flag = " [withdrawn]" if key in report["withdrawn"] else ""
             detail = row["statement"]
@@ -94,14 +94,14 @@ def display(report):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Replay a BioWitness study or evidence library."
+        description="Replay a Fat study or a Fatlib collection."
     )
     parser.add_argument("study", type=Path)
     parser.add_argument(
         "--against",
         type=Path,
         metavar="REPORT",
-        help="compare a v2 library with an earlier JSON report",
+        help="compare a Fatlib v2 collection with an earlier JSON report",
     )
     parser.add_argument(
         "--json", action="store_true", help="emit a full machine-readable report"
@@ -136,7 +136,7 @@ def main(argv=None):
         report = evaluate(args.study, args.withdraw)
         if args.against:
             if report["version"] != 2:
-                raise ValueError("--against needs a v2 library")
+                raise ValueError("--against needs a Fatlib v2 collection")
             report["diff"] = changes(args.against, report)
         if args.replay_by:
             if report["version"] != 1:
@@ -161,7 +161,7 @@ def main(argv=None):
             any(report["results"][k]["verdict"] != "supported" for k in args.require)
         )
     except (ValueError, OSError, csv.Error, RuntimeError) as error:
-        print(f"biowitness: {error}", file=sys.stderr)
+        print(f"fat: {error}", file=sys.stderr)
         return 2
 
 

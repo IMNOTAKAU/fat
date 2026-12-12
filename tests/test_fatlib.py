@@ -7,18 +7,18 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from biowitness import certificate, evaluate
-from biowitness.__main__ import main, verify
-from biowitness.engine import NO, UNKNOWN, YES
-from biowitness.library import changes
+from fat import certificate, evaluate
+from fat.__main__ import main, verify
+from fat.engine import NO, UNKNOWN, YES
+from fat.fatlib import changes
 
 
-class LibraryTests(unittest.TestCase):
+class FatlibTests(unittest.TestCase):
     def setUp(self):
         d = TemporaryDirectory()
         self.addCleanup(d.cleanup)
         self.root = Path(d.name)
-        self.study = self.root / "library.json"
+        self.study = self.root / "fatlib.json"
         (self.root / "counts").mkdir()
         self.raw = self.root / "counts" / "stats.json"
         self.data = {

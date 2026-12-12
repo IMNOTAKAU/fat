@@ -1,4 +1,4 @@
-# Contributing to BioWitness
+# Contributing to Fat
 
 Anyone can propose studies, criticisms or code through public issues and pull requests. This project welcomes contributions from any model or tool. The person submitting the change is responsible for reviewing it.
 
@@ -16,7 +16,7 @@ Run from the repository root with Python 3.11+ and the pinned Lean toolchain.
 
 ```sh
 python -m unittest discover -s tests -v
-python -m biowitness examples/penguins/study.json --lean --replay-by year
+python -m fat examples/penguins/study.json --lean --replay-by year
 ```
 
 ## Decisions

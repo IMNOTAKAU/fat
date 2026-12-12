@@ -18,12 +18,12 @@ All four pooled tests favor the intervention at nominal p < .05. The 2009 female
 Run from the repository root with Python 3.11+. This uses only the bundled extracts and the standard library.
 
 ```sh
-python -c "import json, pathlib, biowitness.longevity as l; print(json.dumps(l.run(pathlib.Path('studies/longevity')), indent=2))"
+python -c "import json, pathlib, fat.longevity as l; print(json.dumps(l.run(pathlib.Path('studies/longevity')), indent=2))"
 ```
 
 Each pooled ID has the form `itp-aca-2009-f`. Append `-tjl`, `-um` or `-ut` for The Jackson Laboratory, University of Michigan or University of Texas, respectively. The pooled record includes every two-site recomputation under `leave_one_site_out`. The strongest site has the highest signed log-rank statistic. Results use unrounded values.
 
-The [survival calculations](../../biowitness/survival.py) count each mouse from birth to death or removal. The Kaplan–Meier median is the first day estimated survival reaches or drops below 0.5. Percent changes use the concurrent control median as denominator. Pooled medians are descriptive measures of the combined arms. The pooled test sums site-specific log-rank scores and tie-corrected variances before standardization. Positive Z means fewer observed treated deaths than expected. All tests are two-sided. Support requires positive Z and p < .05. No correction for multiple comparisons was applied.
+The [survival calculations](../../fat/survival.py) count each mouse from birth to death or removal. The Kaplan–Meier median is the first day estimated survival reaches or drops below 0.5. Percent changes use the concurrent control median as denominator. Pooled medians are descriptive measures of the combined arms. The pooled test sums site-specific log-rank scores and tie-corrected variances before standardization. Positive Z means fewer observed treated deaths than expected. All tests are two-sided. Support requires positive Z and p < .05. No correction for multiple comparisons was applied.
 
 This is an exploratory reanalysis. The survival estimates assume independent subjects and noninformative censoring within groups. Shared housing, differing removals, selection of a published intervention and protocol changes limit interpretation. Sex, year and site comparisons are descriptive. The analysis addresses mouse survival only.
 
@@ -38,4 +38,4 @@ The [Mouse Phenome Database, MPD:ITP1](https://phenome.jax.org/projects/ITP1) (T
 
 We used the normalized CSV data from matthost/lifespancharts archived by [Rika321/itp-atlas at b9577c7](https://github.com/Rika321/itp-atlas/tree/b9577c7f901030dbc0af2a726a4f64a3a47d85c1/data/raw/lifespancharts) ([archive manifest](https://github.com/Rika321/itp-atlas/blob/b9577c7f901030dbc0af2a726a4f64a3a47d85c1/data/meta/itp_dataset_manifest.json)). This release pins the mirror as its input. We did not independently establish row-level equality with both Excel workbooks.
 
-[rebuild.py](rebuild.py) contains the source SHA-256 hashes. Running `python studies/longevity/rebuild.py` downloads those two historical CSVs and regenerates the extracts. It keeps every row in 2009 ACA and Control, and 2013 ACA_mid and Control, retains subject ID, site, sex and age in days, and maps observed deaths to event 1 and removals to event 0. No outcomes were imputed. [The study loader](../../biowitness/longevity.py) verifies both resulting hashes before analysis.
+[rebuild.py](rebuild.py) contains the source SHA-256 hashes. Running `python studies/longevity/rebuild.py` downloads those two historical CSVs and regenerates the extracts. It keeps every row in 2009 ACA and Control, and 2013 ACA_mid and Control, retains subject ID, site, sex and age in days, and maps observed deaths to event 1 and removals to event 0. No outcomes were imputed. [The study loader](../../fat/longevity.py) verifies both resulting hashes before analysis.

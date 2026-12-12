@@ -1,15 +1,17 @@
-# BioWitness
+# Fat
 
-[![Verify](https://github.com/IMNOTAKAU/biowitness/actions/workflows/check.yml/badge.svg)](https://github.com/IMNOTAKAU/biowitness/actions/workflows/check.yml)
+**Fat : Biology :: Lean : Mathematics**
+
+[![Verify](https://github.com/IMNOTAKAU/fat/actions/workflows/check.yml/badge.svg)](https://github.com/IMNOTAKAU/fat/actions/workflows/check.yml)
 [![License](https://img.shields.io/badge/license-Apache_2.0-blue.svg)](LICENSE)
 
 **Which biological claims still hold when the evidence changes?**
 
-BioWitness checks a claim against a pinned dataset, reports the uncertainty, and tracks which other claims rely on it. You can export a standalone Lean 4 certificate that checks the decision from the selected measurements.
+Fat checks a claim against a pinned dataset, reports the uncertainty, and tracks which other claims rely on it. You can export a standalone Lean 4 certificate that checks the decision from the selected measurements.
 
-## Evidence library · v0.2
+## Fatlib · v0.3
 
-Two research replays ship with pinned datasets and [48 linked claims](studies/library.json). Each study has a source record, explicit assumptions and a reproducible statistical analysis. The [library guide](docs/library.md) explains how to add evidence and compare revisions.
+Fatlib is the evidence library for Fat. It includes two research replays with pinned datasets and [48 linked claims](studies/fatlib.json). Each study has a source record, explicit assumptions and a reproducible statistical analysis. The [Fatlib guide](docs/fatlib.md) explains how to add evidence and compare revisions.
 
 | Study | Question | What we found |
 | --- | --- | --- |
@@ -23,17 +25,17 @@ The two studies use public records from published experiments. Lean checks the v
 Python 3.11+ with no runtime dependencies. The public dataset is included.
 
 ```sh
-git clone https://github.com/IMNOTAKAU/biowitness.git
-cd biowitness
-python -m biowitness studies/library.json
-python -m biowitness studies/library.json --json > library.json
-python -m biowitness studies/library.json --withdraw itp-aca-2009-f --against library.json
+git clone https://github.com/IMNOTAKAU/fat.git
+cd fat
+python -m fat studies/fatlib.json
+python -m fat studies/fatlib.json --json > fatlib.json
+python -m fat studies/fatlib.json --withdraw itp-aca-2009-f --against fatlib.json
 ```
 
 ### Start with a simple proportion
 
 ```sh
-python -m biowitness examples/penguins/study.json --replay-by year
+python -m fat examples/penguins/study.json --replay-by year
 ```
 
 **Do more than half the birds weigh at least 4 kg?** Our [worked example](examples/penguins/README.md) uses 342 measured penguins from the Palmer Archipelago. We ask this separately for three species across three years.
@@ -49,7 +51,7 @@ The Chinstrap sample in 2008 is **inconclusive**. Only five birds cleared the cu
 ### Withdraw one observation set
 
 ```sh
-python -m biowitness examples/penguins/study.json --withdraw gentoo-2008
+python -m fat examples/penguins/study.json --withdraw gentoo-2008
 ```
 
 The Gentoo claim for all three years becomes inconclusive. The other species keep their original verdicts. The report retains the calculation behind the withdrawn decision.
@@ -59,12 +61,13 @@ The Gentoo claim for all three years becomes inconclusive. The other species kee
 Install [Lean via elan](https://lean-lang.org/install/). The repository pins Lean 4.35.0. The first run may download the toolchain.
 
 ```sh
-python -m biowitness examples/penguins/study.json --lean --save-lean replay.lean
+python -m fat examples/penguins/study.json --lean --save-lean replay.lean
 lean replay.lean
-python -m biowitness studies/library.json --lean --save-lean library.lean
+python -m fat studies/fatlib.json --lean --save-lean Fatlib.lean
+lean Fatlib.lean
 ```
 
-Anyone with the same Lean toolchain can check the exported file offline. It includes the [kernel](biowitness/Kernel.lean), numerical inputs and a theorem for each verdict. Use a new filename for each export. The CLI refuses to overwrite existing files.
+Anyone with the same Lean toolchain can check the exported file offline. It includes the [kernel](fat/Kernel.lean), numerical inputs and a theorem for each verdict. Use a new filename for each export. The CLI refuses to overwrite existing files.
 
 **What the certificate establishes.** Given the selected measurements, cutoffs and withdrawal choices, the recorded decisions follow from the declared rule. Lean recomputes the counts and the exact integer comparisons. Choosing the right population, trusting the measurements and interpreting the result remain scientific judgments. See the [formal boundary](docs/format.md#formal-boundary).
 
@@ -72,13 +75,13 @@ Anyone with the same Lean toolchain can check the exported file offline. It incl
 
 ```sh
 python -m pip install .
-biowitness examples/penguins/study.json --json --require gentoo-every-year
+fat examples/penguins/study.json --json --require gentoo-every-year
 ```
 
 JSON output includes source hashes, included and missing record indices, assumptions, counts, intervals, dependency edges and withdrawals. The CLI exits with 0 after a successful run, 1 when a required claim lacks support, and 2 on invalid inputs or failed verification. A contradicted claim is a valid result.
 
 ```python
-from biowitness import evaluate
+from fat import evaluate
 
 report = evaluate("examples/penguins/study.json", withdraw=["gentoo-2008"])
 assert report["results"]["gentoo-every-year"]["verdict"] == "inconclusive"
@@ -90,7 +93,7 @@ The public example has six adjacent-year comparisons. One later outcome was inco
 
 ## Contribute
 
-- [Library format and revision history](docs/library.md)
+- [Fatlib format and revision history](docs/fatlib.md)
 - [Proportion study specification](docs/format.md)
 - [Contribution guidelines and governance](CONTRIBUTING.md)
 - Run `python -m unittest discover -s tests -v`. Lean integration tests run when Lean is installed. CI requires Lean.

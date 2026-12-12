@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from biowitness.longevity import run
+from fat.longevity import run
 
 DATA = Path(__file__).resolve().parents[1] / "studies" / "longevity"
 

@@ -3,19 +3,22 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "biowitness"
-version = "0.2.0"
+name = "fat"
+version = "0.3.0"
 description = "Replay biological claims from pinned observations with optional Lean certificates"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
 dependencies = []
 
+[project.urls]
+Repository = "https://github.com/IMNOTAKAU/fat"
+
 [project.scripts]
-biowitness = "biowitness.__main__:main"
+fat = "fat.__main__:main"
 
 [tool.setuptools]
-packages = ["biowitness"]
+packages = ["fat"]
 
 [tool.setuptools.package-data]
-biowitness = ["Kernel.lean"]
+fat = ["Kernel.lean"]

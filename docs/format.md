@@ -13,7 +13,7 @@ IDs match `[a-z][a-z0-9_-]{0,63}`. Source IDs and claim IDs have separate namesp
 
 ## Sources
 
-Each has an `id`, a provenance `url` (HTTPS), a local `file` beside the JSON, and the lowercase `sha256` of its exact bytes. File names use ASCII letters, digits, hyphens and underscores followed by `.csv`. A study can declare multiple sources. BioWitness works offline and trusts whoever pinned those bytes to the URL. Review provenance separately.
+Each has an `id`, a provenance `url` (HTTPS), a local `file` beside the JSON, and the lowercase `sha256` of its exact bytes. File names use ASCII letters, digits, hyphens and underscores followed by `.csv`. A study can declare multiple sources. Fat works offline and trusts whoever pinned those bytes to the URL. Review provenance separately.
 
 Use comma-separated UTF-8 CSV with unique column names. Encode units in column names. In v1 each record is one observation. Check for duplicate subjects and overlapping cohorts before interpreting results. JSON record indices start at 1 after the header, counting CSV records, including excluded records.
 
@@ -31,7 +31,7 @@ Use comma-separated UTF-8 CSV with unique column names. Encode units in column n
 }
 ```
 
-This asks whether the share of sampled Gentoo penguins weighing at least 4000 g in 2007 supports a population share strictly above 50%, with a minimum of 15 observations. Filters are exact string matches combined by AND. An empty filter selects all rows. The measurement column cannot also be a filter. Empty measurements and `NA` are counted separately and excluded. Other measurements and the threshold must be unsigned decimal strings with 1–12 integer digits and up to 6 fractional digits. BioWitness converts them to a common integer scale, preserving equality at the cutoff.
+This asks whether the share of sampled Gentoo penguins weighing at least 4000 g in 2007 supports a population share strictly above 50%, with a minimum of 15 observations. Filters are exact string matches combined by AND. An empty filter selects all rows. The measurement column cannot also be a filter. Empty measurements and `NA` are counted separately and excluded. Other measurements and the threshold must be unsigned decimal strings with 1–12 integer digits and up to 6 fractional digits. Fat converts them to a common integer scale, preserving equality at the cutoff.
 
 Let *n* be the number of usable records, *k* the number meeting the cutoff, and *p* the target percentage (integer 1–99). The rule inverts a two-sided binomial score test at z = 2. This corresponds to a nominal 95.45% Wilson interval under a normal approximation. Coverage varies for discrete samples.
 
@@ -62,7 +62,7 @@ The exercise measures agreement with later decisions under the same rule. It can
 
 ## Formal boundary
 
-A certificate imports only Lean's standard library. It includes the selected, scaled measurements, cutoff, target and minimum for each active leaf. Lean recomputes hits and decisions and checks conjunctions. The general theorems in [Kernel.lean](../biowitness/Kernel.lean) establish the direction of support and the condition for support of a conjunction. Withdrawals are explicit inputs. The generated theorem for a withdrawn node checks the declared override only.
+A certificate imports only Lean's standard library. It includes the selected, scaled measurements, cutoff, target and minimum for each active leaf. Lean recomputes hits and decisions and checks conjunctions. The general theorems in [Kernel.lean](../fat/Kernel.lean) establish the direction of support and the condition for support of a conjunction. Withdrawals are explicit inputs. The generated theorem for a withdrawn node checks the declared override only.
 
 Python performs CSV parsing, cohort selection, hashing, scaling, interval display and historical scoring. Lean does not verify those operations, the sampling assumptions, or correspondence with the world. To compare a certificate against observations, regenerate it from the same checkout, flags and pinned data and compare the files. The SHA-256 comments identify the input JSON bytes and the canonical report (Python JSON with sorted keys, ASCII escaping and compact separators). Use signed commits if you need to authenticate a release.
 

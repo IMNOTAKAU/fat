@@ -7,10 +7,10 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from biowitness import certificate, evaluate
-from biowitness.__main__ import main, verify
-from biowitness.engine import NO, UNKNOWN, YES, classify, interval
-from biowitness.history import replay
+from fat import certificate, evaluate
+from fat.__main__ import main, verify
+from fat.engine import NO, UNKNOWN, YES, classify, interval
+from fat.history import replay
 
 DEMO = Path(__file__).resolve().parents[1] / "examples" / "penguins" / "study.json"
 

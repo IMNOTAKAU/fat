@@ -139,7 +139,7 @@ def _measure(rule, reports):
     return {"verdict": state, "terms": terms, "metrics": values}
 
 
-def evaluate_library(root, spec, digest, withdraw=()):
+def evaluate_fatlib(root, spec, digest, withdraw=()):
     fields(spec, "version release sources claims")
     require(
         type(spec["version"]) is int and spec["version"] == 2, "unsupported version"

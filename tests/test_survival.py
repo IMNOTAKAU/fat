@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from biowitness.survival import compare, stratified
+from fat.survival import compare, stratified
 
 
 class SurvivalTests(unittest.TestCase):

@@ -167,9 +167,9 @@ def evaluate(path, withdraw=()):
     raw = path.read_bytes()
     spec = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
     if isinstance(spec, dict) and spec.get("version") == 2:
-        from .library import evaluate_library
+        from .fatlib import evaluate_fatlib
 
-        return evaluate_library(path.parent, spec, sha256(raw).hexdigest(), withdraw)
+        return evaluate_fatlib(path.parent, spec, sha256(raw).hexdigest(), withdraw)
     fields(spec, "version assumptions sources claims")
     require(
         type(spec["version"]) is int and spec["version"] == 1, "unsupported version"
