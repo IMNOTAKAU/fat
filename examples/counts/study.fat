@@ -1,0 +1,10 @@
+fatlib "demo-1"
+
+source sample using snapshot
+  url "https://github.com/IMNOTAKAU/fat/tree/main/examples/counts"
+  file "metrics.json" sha256 "c311e5d1998bf30e280823b02bc10f3d0b4438f5115efccb8e12d85e36c001bd"
+  assume "Synthetic counts illustrate a descriptive comparison."
+
+claim majority "More than half of these observations qualify."
+  from sample
+  share observed / total > 50%

@@ -48,24 +48,24 @@ See the [full study](../examples/penguins/study.fat) for three species, three ye
 
 ## Fatlib
 
-This complete file uses the existing [cancer extract](../studies/cancer/README.md). Save it in `studies/` so the source ID resolves to the adjacent `cancer/` folder.
+The [small count example](../examples/counts/study.fat) is ready to run.
 
 ```fat
 fatlib "demo-1"
 
-source cancer using cancer
-  url "https://osf.io/squy7/"
-  file "effects.csv" sha256 "c5d61249045f47cc35faac833d2e23629894c4b2c917d813a6f06610c2af25aa"
-  assume "This question concerns the 97 eligible effects."
+source sample using snapshot
+  url "https://github.com/IMNOTAKAU/fat/tree/main/examples/counts"
+  file "metrics.json" sha256 "c311e5d1998bf30e280823b02bc10f3d0b4438f5115efccb8e12d85e36c001bd"
+  assume "Synthetic counts illustrate a descriptive comparison."
 
-claim majority "A majority replicated by direction and significance."
-  from cancer
-  share counts.significant_same_direction / counts.positive > 50%
+claim majority "More than half of these observations qualify."
+  from sample
+  share observed / total > 50%
 ```
 
-The observed fraction is 42/97, so `majority` is contradicted. This comparison concerns the recorded effects. It makes no inference about a population proportion.
+The observed share is 12/20. This rule compares counts directly.
 
-The header names the evidence release. Each source declares its adapter, URL, one or more pinned files and one or more assumptions, in that order. Use `snapshot` for one JSON file of measurements. The bundled `cancer`, `longevity` and `comovement` adapters compute their own metrics. Each claim has a quoted statement followed by `from SOURCE` and one comparison, or by `all(...)` alone.
+The header names the evidence release. Each source declares its adapter, URL, one or more pinned files and one or more assumptions, in that order. Use `snapshot` for one JSON file of measurements. For additional methods, install [Fatlib 0.1.0](https://github.com/IMNOTAKAU/fatlib) separately. Place `import Fatlib.Statistics` before the header to use `source sample using statistics` with a CSV headed `value`. The metrics are `mean`, `median`, `n`, `min`, `max` and `sample_sd`. Use `import Fatlib.Survival` for `using survival` with CSV columns `group,time,event`, group treated or control and event 0 or 1. Test the result with `survival comparison`. Each claim has a quoted statement followed by `from SOURCE` and one comparison, or by `all(...)` alone.
 
 | Expression | Question |
 | --- | --- |

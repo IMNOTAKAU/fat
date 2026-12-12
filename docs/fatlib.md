@@ -4,21 +4,7 @@ An entry is a claim with a stable ID, a statement, a rule and a path back to the
 
 ## Follow a claim
 
-[Fatlib](../studies/fatlib.fat) asks whether both pooled acarbose comparisons support longer survival for each sex, across two cohorts. For example:
-
-```fat
-claim itp-f-both "Female mice — the two pooled cohort tests both support longer survival."
-  all(itp-aca-2009-f, itp-aca-2013-f)
-```
-
-Each child points to a test in [the longevity replay](../studies/longevity/README.md). To see how the conclusion depends on the 2009 result, save an unchanged report, then withhold that result:
-
-```sh
-python -m fat studies/fatlib.fat --json > fatlib.json
-python -m fat studies/fatlib.fat --withdraw itp-aca-2009-f --against fatlib.json
-```
-
-Both the female summary and the two-sex summary become inconclusive. The male summary retains support. Withdrawal represents distrust of a single decision. For the separate question of what happens when records from one site are excluded, the longevity adapter actually repeats the analysis for each possible omission.
+Run `fat examples/counts/study.fat --json` for a synthetic example. The [research collection](https://github.com/IMNOTAKAU/fat-labs) shows cross-study claims.
 
 ## Revisions
 
@@ -31,7 +17,7 @@ Write a [`fatlib` declaration](language.md#fatlib) or use the compiled JSON form
 | Field | Meaning |
 | --- | --- |
 | id | Stable lower-case identifier starting with a letter. Follow with letters, digits, hyphens or underscores. Maximum 64 characters. |
-| kind | `cancer`, `longevity` and [`comovement`](../studies/comovement/README.md) run the bundled analyses. `snapshot` reads a single JSON object of published measurements. |
+| kind | `snapshot` reads a JSON object. The optional [Fatlib methods](language.md#fatlib) accept CSV. |
 | url | Public HTTPS provenance link |
 | files | Mapping of local filenames to lowercase SHA-256 digests of their exact bytes |
 | assumptions | Nonempty list of sampling, interpretation and uncertainty assumptions |
@@ -62,4 +48,4 @@ Claims can link across sources. A conjunction combines decisions only and has no
 
 The evaluator verifies hashes, runs study code and resolves dependencies. Python calculates statistical estimates, interval endpoints and the historical predictions. For a v2 result, Lean receives integer comparisons or the relevant signs and rational p-value derived from the decimal representation of the computed inputs. Lean checks threshold decisions and conjunctions. It does not rerun the statistical estimators, audit the training split, interpret free text or attest to the source. `--against` is a reporting feature outside the proof.
 
-Run `python -m fat studies/fatlib.fat --lean --save-lean Fatlib.lean` and then `lean Fatlib.lean` to check the decisions. The JSON report contains the full evidence. Hashes identify exact files. Different numerical libraries or Python versions may differ in the final digits of estimates, so compare evidence and decisions before treating a changed report digest as a scientific change.
+Run `python -m fat examples/counts/study.fat --lean --save-lean Fatlib.lean` and then `lean Fatlib.lean` to check the decisions. The JSON report contains the full evidence. Hashes identify exact files. Different numerical libraries or Python versions may differ in the final digits of estimates, so compare evidence and decisions before treating a changed report digest as a scientific change.

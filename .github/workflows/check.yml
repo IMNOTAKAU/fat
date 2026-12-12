@@ -32,10 +32,7 @@ jobs:
           python -c "import json; assert json.load(open('compiled.json')) == json.load(open('examples/penguins/study.json'))"
           fat examples/penguins/study.fat --replay-by year --lean --require gentoo-every-year --save-lean replay.lean
           lean replay.lean
-      - name: Replay both studies and check Fatlib
-        run: |
-          fat studies/fatlib.fat --json --lean --save-lean Fatlib.lean --require itp-both-sexes > fatlib.json
-          lean Fatlib.lean
-          fat studies/fatlib.fat --withdraw itp-aca-2009-f --against fatlib.json --lean
-      - name: Check the later-cohort prediction
-        run: fat studies/comovement.fat --lean --require historical
+          fat doctor --lean
+          fat init trial
+          fat run trial/study.fat --require majority
+          fat examples/counts/study.fat --lean --require majority

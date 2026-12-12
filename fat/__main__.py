@@ -3,17 +3,16 @@
 import argparse
 import csv
 import json
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 from . import certificate, compile_fat, evaluate
-from .fatlib import changes
-from .history import replay
 
 
 def verify(code):
+    import subprocess
+    import tempfile
+
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "Replay.lean"
         path.write_text(code, encoding="utf-8")
@@ -93,9 +92,19 @@ def display(report):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in ("init", "doctor", "publish", "reproduce"):
+        from .commands import dispatch
+
+        return dispatch(argv)
+    if argv and argv[0] == "run":
+        argv = argv[1:]
     parser = argparse.ArgumentParser(
-        description="Replay a Fat study or a Fatlib collection."
+        prog="fat",
+        epilog="Commands: fat init DIR | doctor | run FILE | publish | reproduce ID. See fat COMMAND --help.",
+        description="Replay a Fat study or a Fatlib collection.",
     )
+    parser.add_argument("--version", action="version", version="fat 0.6.0")
     parser.add_argument("study", type=Path, help="a .fat source file or a JSON study")
     parser.add_argument(
         "--compile",
@@ -162,10 +171,14 @@ def main(argv=None):
         if args.against:
             if report["version"] != 2:
                 raise ValueError("--against needs a Fatlib v2 collection")
+            from .fatlib import changes
+
             report["diff"] = changes(args.against, report)
         if args.replay_by:
             if report["version"] != 1:
                 raise ValueError("--replay-by needs a v1 study")
+            from .history import replay
+
             report["history"] = replay(report, args.replay_by)
         for key in args.require:
             if key not in report["results"]:

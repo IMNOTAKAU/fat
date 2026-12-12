@@ -14,7 +14,7 @@ from fat.history import replay
 
 ROOT = Path(__file__).resolve().parents[1]
 PENGUINS = ROOT / "examples/penguins/study.fat"
-FATLIB = ROOT / "studies/fatlib.fat"
+FATLIB = ROOT / "examples/counts/study.fat"
 
 SIMPLE = r"""
 study  # trailing comment
@@ -35,8 +35,8 @@ class LanguageTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             shutil.copy(PENGUINS.parent / "penguins.csv", root)
-            (root / "cancer").mkdir()
-            shutil.copy(FATLIB.parent / "cancer/effects.csv", root / "cancer")
+            (root / "sample").mkdir()
+            shutil.copy(FATLIB.parent / "sample/metrics.json", root / "sample")
             path = root / "first.fat"
             path.write_text(study, encoding="utf8")
             self.assertEqual(evaluate(path)["results"]["both"]["verdict"], "supported")
@@ -45,9 +45,9 @@ class LanguageTests(unittest.TestCase):
             )
             path.write_text(library, encoding="utf8")
             result = evaluate(path)["results"]["majority"]
-            self.assertEqual(result["verdict"], "contradicted")
+            self.assertEqual(result["verdict"], "supported")
             self.assertEqual(
-                result["metrics"], {"count": 42, "total": 97, "percent": 50}
+                result["metrics"], {"count": 12, "total": 20, "percent": 50}
             )
 
     def test_compilation_matches_both_json_definitions(self):
@@ -64,7 +64,7 @@ class LanguageTests(unittest.TestCase):
     def test_same_evidence_distinct_source_hashes(self):
         for source, withdrawn in [
             (PENGUINS, "gentoo-2008"),
-            (FATLIB, "itp-aca-2009-f"),
+            (FATLIB, "majority"),
         ]:
             with self.subTest(source=source):
                 native = evaluate(source, [withdrawn])

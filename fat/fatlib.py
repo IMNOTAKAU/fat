@@ -50,18 +50,16 @@ def _study(root, source):
         return json.loads(
             raw.decode(), object_pairs_hook=unique, parse_constant=_reject
         )
-    if source["kind"] == "comovement":
-        require(set(files) == {"controls.csv"}, "expected controls.csv")
-        from .comovement import run
-    elif source["kind"] == "cancer":
-        require(set(files) == {"effects.csv"}, "expected cancer effects.csv")
-        from .cancer import run
-    elif source["kind"] == "longevity":
-        require(set(files) == {"c2009.csv", "c2013.csv"}, "expected both ITP cohorts")
-        from .longevity import run
-    else:
-        raise ValueError(f"{key}: unknown study kind")
-    return run(folder)
+    require(source["kind"] in ("statistics", "survival"), f"{key}: unknown study kind")
+    require(len(files) == 1 and name.endswith(".csv"), "expected one CSV")
+    try:
+        from fatlib import __version__, sources
+    except ImportError as e:
+        raise ValueError(
+            "install fatlib-bio 0.1.0 from github.com/IMNOTAKAU/fatlib/releases"
+        ) from e
+    require(__version__ == "0.1.0", "expected fatlib-bio 0.1.0")
+    return sources.analyze(source["kind"], raw)
 
 
 def _reject(token):

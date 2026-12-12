@@ -1,12 +1,13 @@
 """Compile the evaluator's selected observations to a standalone Lean file."""
 
 import json
-from hashlib import sha256
-from importlib.resources import files
 
 
 def certificate(report):
     """Generate from a trusted evaluate() result. Only integers and fixed names enter terms."""
+    from hashlib import sha256
+    from importlib.resources import files
+
     kernel = files("fat").joinpath("Kernel.lean").read_text(encoding="utf-8")
     digest = sha256(
         json.dumps(report, sort_keys=True, separators=(",", ":")).encode()

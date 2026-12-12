@@ -194,7 +194,18 @@ class _Parser:
         return {**rule, **(self.metric() if library else self.proportion())}
 
     def parse(self):
+        imports = set()
+        while self.accept("import"):
+            module = self.value
+            if module not in ("Fatlib.Statistics", "Fatlib.Survival"):
+                self.fail("expected Fatlib.Statistics or Fatlib.Survival")
+            if module in imports:
+                self.fail("duplicate import")
+            imports.add(module)
+            self.advance()
         library = self.accept("fatlib")
+        if imports and not library:
+            self.fail("imports require a fatlib collection")
         if library:
             spec = {"version": 2, "release": self.string()}
         else:
@@ -204,6 +215,13 @@ class _Parser:
         sources = [self.source(library)]
         while self.accept("source"):
             sources.append(self.source(library))
+        for source in sources:
+            kind = source.get("kind")
+            if (
+                kind in ("statistics", "survival")
+                and f"Fatlib.{kind.title()}" not in imports
+            ):
+                self.fail(f"missing import Fatlib.{kind.title()}")
         self.expect("claim")
         claims = [self.claim(library)]
         while self.accept("claim"):

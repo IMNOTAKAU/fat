@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "release": "demo-1",
+  "sources": [
+    {
+      "id": "sample",
+      "kind": "snapshot",
+      "url": "https://github.com/IMNOTAKAU/fat/tree/main/examples/counts",
+      "files": {
+        "metrics.json": "c311e5d1998bf30e280823b02bc10f3d0b4438f5115efccb8e12d85e36c001bd"
+      },
+      "assumptions": [
+        "Synthetic counts illustrate a descriptive comparison."
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "majority",
+      "statement": "More than half of these observations qualify.",
+      "source": "sample",
+      "share_above_pct": [
+        "observed",
+        "total",
+        50
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # Contributing to Fat
 
-Anyone can propose studies, criticisms or code through public issues and pull requests. This project welcomes contributions from any model or tool. The person submitting the change is responsible for reviewing it.
+Keep research in your own repository. Submit findings to [Fat Atlas](docs/projects.md), reusable methods to [Fatlib](https://github.com/IMNOTAKAU/fatlib) and language or verifier improvements here. This project welcomes contributions from any model or tool. The person submitting the change is responsible for reviewing it.
 
 ## Studies
 
-Use the [Fat language](docs/language.md) for new studies. Run `python -m fat path/to/study.fat --compile` to inspect the rules. For the two bundled studies, keep the JSON definitions in sync with the native files. The test suite compares the compiled definitions field by field.
+Use the [Fat language](docs/language.md) for new studies. Run `python -m fat path/to/study.fat --compile` to inspect the rules. For the two small bundled examples, keep the JSON definitions in sync with the native files. The test suite compares the compiled definitions field by field.
 
 Include a reproducible source link, redistribution terms, dataset hash, measurement units, missing-data policy and sampling assumptions. Identify exploratory choices. For a prospective claim, publish the study plan before outcomes become available and preserve the original revision. Include negative and inconclusive outcomes. Use public, non-sensitive data that can be shared in full.
 
